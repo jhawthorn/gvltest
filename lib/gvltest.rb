@@ -1,4 +1,9 @@
 # frozen_string_literal: true
 
 require_relative "gvltest/version"
-require_relative "gvltest/gvltest"
+
+begin
+  require_relative "gvltest/gvltest"
+rescue LoadError
+  require "gvltest/gvltest"
+end
